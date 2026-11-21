@@ -3,7 +3,7 @@ import hashlib
 import os
 from slugify import slugify
 from articles import Article
-from flask import (Flask, render_template, request, session, make_response, redirect)
+from flask import (Flask, render_template, request, session, make_response, redirect, jsonify)
 
 app = Flask(__name__)
 app.secret_key = "thisisverysecret"
@@ -80,7 +80,25 @@ def article(slug):
     if slug not in articles:
         return "article not found", 404
     article = articles[slug]
-    return render_template("article.html", article=article)
+    return render_template("article.html", article=article, slug=slug)
+
+# Delete aritcle page
+@app.route("/blog/<slug>", methods=["DELETE"])
+def delete_article(slug):
+    if slug not in articles:
+        return jsonify({"error": "article not found"}), 404
+
+    # 1. Faylni o'chirish
+    filename = os.path.basename(slug) 
+    path = os.path.join("articles/", filename)
+    if os.path.isfile(path):
+        os.remove(path)
+
+    # 2. Xotiradagi lug'atdan o'chirish
+    del articles[slug]
+
+    return "", 204
+    
 
 @app.get("/publish")
 def publish():

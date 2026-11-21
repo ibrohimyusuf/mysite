@@ -8,5 +8,23 @@
 <body>
     <h2>{{ article.title }}</h2>
     <p>{{ article.content }}</p>
+
+    <button onclick="deleteArticle('{{ slug }}')">Delete</button>
+
+    <script>
+    async function deleteArticle(slug) {
+        if (!confirm("Delete this article")) return;
+        
+        const res = await fetch(`/blog/${encodeURIComponent(slug)}`, {
+            method: "DELETE"
+        });
+        if (res.ok) {
+            window.location.href = "/"; //bosh sahifaga qaytish
+        } 
+        else {
+            alert("Could not delete");
+        }
+    }
+    </script>
 </body>
 </html>
