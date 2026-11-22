@@ -47,17 +47,6 @@ def admin_login():
 
     return "You are now authenticated"
 
-@app.route("/first-time")
-def first_time():
-    if 'seen' not in request.cookies:
-        response = make_response("You are new here")
-        response.set_cookie('seen', '1')
-        return response
-
-    seen = int(request.cookies['seen'])
-    response = make_response(f"I have seen you {seen} times")
-    response.set_cookie('seen', str(seen+1))
-    return response
 
 @app.route("/")
 def blog():
