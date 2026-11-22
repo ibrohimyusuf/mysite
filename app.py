@@ -56,6 +56,7 @@ def blog():
 
 @app.route("/blog/<slug>")
 def article(slug):
+    articles = Article.all()
     if slug not in articles:
         return "article not found", 404
     article = articles[slug]
@@ -64,6 +65,7 @@ def article(slug):
 # Delete aritcle page
 @app.route("/blog/<slug>", methods=["DELETE"])
 def delete_article(slug):
+    articles = Article.all()
     article = articles[slug]
     if article is None:
         return jsonify({"error": "article not found"}), 404
