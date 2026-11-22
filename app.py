@@ -29,7 +29,6 @@ def logout():
     del session["user"]
     return "Logged out"
     
-    return message
 
 @app.post("/admin")
 def admin_login():
@@ -47,15 +46,6 @@ def admin_login():
     session["user"] = username
 
     return "You are now authenticated"
-
-@app.route("/set-session")
-def set_session():
-    session["user_id"] = 1
-    return "session set"
-
-@app.route("/get-session")
-def get_session():
-    return f"user_id = {session['user_id']}"
 
 @app.route("/first-time")
 def first_time():
