@@ -64,14 +64,20 @@ def article(slug):
 # Delete aritcle page
 @app.route("/blog/<slug>", methods=["DELETE"])
 def delete_article(slug):
-    if slug not in articles:
+    article = articles[slug]
+    if article is None:
         return jsonify({"error": "article not found"}), 404
 
     # 1. Faylni o'chirish
-    filename = os.path.basename(slug) 
+    filename = os.path.basename(article.title) 
     path = os.path.join("articles/", filename)
-    if os.path.isfile(path):
+
+    try:
         os.remove(path)
+    except FileNotFoundError:
+        return jsonify({"error": "File is missing on disk"}), 500
+    except OSError:
+        return jsonify({"error": "Could not delete file"}), 500
 
     # 2. Xotiradagi lug'atdan o'chirish
     del articles[slug]
