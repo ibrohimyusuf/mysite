@@ -65,6 +65,12 @@ def article(slug):
 # Delete aritcle page
 @app.route("/blog/<slug>", methods=["DELETE"])
 def delete_article(slug):
+    user = session.get("user")
+
+    if user is None:
+        return jsonify({"error": "please log in"}), 401
+
+    
     articles = Article.all()
     article = articles[slug]
     if article is None:
