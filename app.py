@@ -15,6 +15,10 @@ users = {
 
 articles = Article.all()
 
+@app.route("/")
+def main():
+    return render_template("main.html")
+
 
 @app.get("/admin")
 def admin_page():
@@ -48,7 +52,7 @@ def admin_login():
     return "You are now authenticated"
 
 
-@app.route("/")
+@app.route("/blog")
 def blog():
     articles = Article.all()
     return render_template("blog.html", articles=articles)
