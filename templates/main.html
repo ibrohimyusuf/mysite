@@ -4,9 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ibrohim's Blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+   
 </head>
 <body>
-    <h1>IbrohimYusuf's Blog</h1>
+    <header>
+        <div class="container header-inner">
+        <a class="logo" href="/">Ibrohim's Page</a>
+        <ul class="nav">
+            <li><a href="/aboutme">About Me</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/channel">Channel</a></li>
+
+        </ul>
+    </div>
+    </header>
+
     <a href="/blog">Blog</a>
 </body>
 </html>
