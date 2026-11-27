@@ -5,13 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ibrohim's Blog</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-   
 </head>
 <body>
     <header>
 
         <div class="container header-inner">
         <a class="logo" href="/">Ibrohim's Page</a>
+          <button class="burger" onclick="document.querySelector('.nav').classList.toggle('open')">
+    &#9776;
+          </button>
         <ul class="nav">
             <li><a href="/aboutme">About Me</a></li>
             <li><a href="/blog">Blog</a></li>
@@ -24,15 +26,15 @@
             <section id="home">
             <div class="container">
                 <div class="about">
-                    <img class="profile-picture" src="rasm.jpg" alt="Ibrohim">
+                    <img class="profile-picture" src="{{ url_for('static', filename='rasm.jpg') }}" alt="Ibrohim">
                     <div>
                       <h1 class="title">Ibrohim Yusuf</h1>
                       <h3 class="desc">Finance Student</h3>
                       <div class="social-links">
-                          <a href="https://youtube.com/..."><img src="youtube.svg" width="26" alt="YouTube"></a>
-                          <a href="https://github.com/ibrohimyusuf"><img src="github.svg" width="26" alt="GitHub"></a>
-                          <a href="https://linkedin.com/..."><img src="linkedin.svg" width="22" alt="LinkedIn"></a>
-                          <a href="https://t.me/somindful"><img src="telegram.svg" width="22" alt="Telegram"></a>
+                          <a href="https://youtube.com/...">Y</a>
+                          <a href="https://github.com/ibrohimyusuf">T</a>
+                          <a href="https://linkedin.com/...">L</a>
+                          <a href="https://t.me/somindful">T</a>
                         </div>
                     </div>
                 </div>

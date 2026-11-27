@@ -1,5 +1,17 @@
 @import url('https://googleapis.com');
 
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #1a2233;
+}
+
+img {
+  max-width: 100%;
+}
 
 /* Header ichida logo chapda menyu ongda */
 .header-inner {
@@ -13,7 +25,7 @@
 header .logo {
   font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 720;
-  font-size: 26px; /* ~40px, adjust to fit your layout */
+  font-size: 24px; /* ~40px, adjust to fit your layout */
   color: #151e31;    /* Matches the dark navy-charcoal text color */
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -27,11 +39,6 @@ header .logo {
   padding: 0 20px;
 }
 
-@media (max-width: 600px) {
-  .container {
-    padding: 0 12px;
-  }
-}
 
 .nav {
   display: flex;
@@ -40,9 +47,9 @@ header .logo {
 }
 
 .nav a {
-  color: #303a4e;
+  color: #676767;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .nav a:hover {
@@ -52,6 +59,7 @@ header .logo {
 
 #home {
   padding: 120px 0;
+  padding-top: 120px;
 }
 
 .about {
@@ -71,8 +79,8 @@ header .logo {
 .title {
   font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 720;
-  font-size: 44px; /* ~40px, adjust to fit your layout */
-  color: #000000;    /* Matches the dark navy-charcoal text color */
+  font-size: 40px; /* ~40px, adjust to fit your layout */
+  color: #151e31;    /* Matches the dark navy-charcoal text color */
   letter-spacing: -0.01em;
   line-height: 1.2;
   text-decoration: none;
@@ -107,6 +115,7 @@ header .logo {
   border-radius: 5px;
   font-weight: 700;
   margin-right: 10px;
+  text-decoration: none;
 }
 
 .btn-primary {
@@ -118,4 +127,71 @@ header .logo {
 .btn-secondary {
   border: 1px solid #1e90ff;
   color: #1e90ff;
+}
+
+@media (max-width: 600px) {
+    .burger {
+    display: block;
+  }
+
+  .header-inner {
+    position: relative;
+  }
+
+  .nav {
+    display: none;            /* sukut bo'yicha yashirin */
+    flex-direction: column;
+    position: absolute;
+    top: 80px;                /* header balandligi */
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 10px 20px;
+    gap: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav.open {
+    display: flex;            /* bosilganda ochiladi */
+  }
+  #home {
+    padding-top: 30px 0;
+  }
+
+  .about {
+    flex-direction: column;   /* rasm tepada, matn pastda */
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .desc {
+    font-size: 18px;
+  }
+
+  .bio {
+    font-size: 15px;
+  }
+
+  header .logo {
+    font-size: 20px;
+  }
+
+  
+
+  .nav a {
+    font-size: 10px;
+  }
+
+  .btn {
+    padding: 1px 20px;
+  }
 }
